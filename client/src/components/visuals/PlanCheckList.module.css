@@ -1,0 +1,85 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--surface-soft);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 2px;
+}
+
+.kind {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+}
+
+.summary {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.pill {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.pillPending {
+  background: var(--surface-soft);
+  color: var(--text-tertiary);
+}
+.pillProcessing {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.pillRequired {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.pillNotRequired {
+  background: var(--surface-soft);
+  color: var(--text-tertiary);
+}
+.pillSatisfied {
+  background: var(--success-soft, #d1fae5);
+  color: var(--success, #047857);
+}
+.pillFailed {
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-style: italic;
+}

@@ -1,0 +1,133 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 250;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.2s ease both;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 20px calc(24px + var(--safe-bottom));
+  border-top: 1px solid var(--border);
+  animation: slideUp 0.25s ease both;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.reasonBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+.reasonBtn:hover { background: var(--surface-soft); }
+.reasonBtn:disabled { opacity: 0.5; }
+
+.reasonEmoji {
+  font-size: 22px;
+  width: 36px;
+  text-align: center;
+}
+
+.reasonLabel { flex: 1; }
+
+.chevron {
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.divider {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin: 16px 0 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.altBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  background: var(--surface-soft);
+  color: var(--text);
+  border: none;
+  text-align: left;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.altIcon {
+  font-size: 18px;
+  width: 36px;
+  text-align: center;
+}
+
+.altBody { flex: 1; }
+
+.altTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.altSub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}

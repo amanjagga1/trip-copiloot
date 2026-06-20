@@ -1,0 +1,109 @@
+.hero {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  margin-bottom: var(--space-6);
+  isolation: isolate;
+  box-shadow: var(--shadow-md);
+}
+@media (min-width: 1024px) {
+  .hero { aspect-ratio: 21 / 9; }
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05);
+}
+.photoFallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent) 0%, #1F8E72 100%);
+}
+.fallbackEmoji {
+  font-size: 72px;
+  opacity: 0.45;
+  filter: drop-shadow(0 6px 20px rgba(0,0,0,0.25));
+}
+
+.gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.68) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0) 30%);
+}
+
+.content {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  color: #fff;
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: var(--weight-semi);
+  opacity: 0.85;
+  margin-bottom: var(--space-2);
+}
+
+.destination {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.32);
+}
+@media (min-width: 1024px) {
+  .destination { font-size: var(--text-4xl); }
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+  opacity: 0.95;
+  font-weight: var(--weight-medium);
+}
+.dot { opacity: 0.5; }
+
+.travelers { margin-top: 2px; }
+
+/* Top-right floating accent badge: shows phase status */
+.phaseBadge {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-3);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-sm);
+}
+.phaseBadge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}

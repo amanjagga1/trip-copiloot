@@ -1,0 +1,39 @@
+/* Floating action button that opens chat. Sits above the bottom nav on the
+   right edge. Hidden when already on /chat. */
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(76px + var(--safe-bottom));
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.18),
+    0 2px 4px rgba(15, 23, 42, 0.08);
+  z-index: 40;
+  transition: transform var(--duration-1) var(--ease-out),
+              box-shadow var(--duration-1) var(--ease-out),
+              background var(--duration-1) var(--ease-out);
+}
+.fab:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px rgba(15, 23, 42, 0.22),
+    0 3px 6px rgba(15, 23, 42, 0.10);
+}
+.fab:active {
+  transform: scale(0.96);
+}
+
+@media (min-width: 1024px) {
+  .fab {
+    right: 28px;
+    bottom: calc(92px + var(--safe-bottom));
+    width: 60px;
+    height: 60px;
+  }
+}

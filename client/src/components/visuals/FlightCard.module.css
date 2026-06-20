@@ -1,0 +1,187 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-2) var(--ease-out);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: 20px;
+  flex: 0 0 auto;
+}
+.emptyTitle {
+  font-weight: var(--weight-semi);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.emptyHint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.brandStripe {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  color: #fff;
+}
+.airlineBadge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+.airlineCode { color: #fff; }
+.airlineName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-tight);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.flightNumber {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.routeRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5) var(--space-4) var(--space-5);
+}
+.endpoint { text-align: center; }
+.airport {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  color: var(--text);
+  line-height: 1;
+}
+.time {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  color: var(--text);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.label {
+  font-size: 10px;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  font-weight: var(--weight-semi);
+}
+
+.routeLine {
+  display: grid;
+  grid-template-columns: 8px 1fr auto 1fr 8px;
+  align-items: center;
+  gap: 6px;
+  min-width: 92px;
+  padding: 0 var(--space-2);
+}
+.line {
+  height: 1px;
+  border-top: 1.5px dashed var(--border-strong);
+}
+.dotLeft, .dotRight {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+.plane {
+  color: var(--accent-strong);
+  font-size: 14px;
+  transform: translateY(1px);
+}
+
+/* ── Day-of status strip (Travel phase) ── */
+.dayStatus {
+  border-top: 1px dashed var(--border-strong);
+  padding: var(--space-3) var(--space-4) var(--space-3);
+  background: var(--accent-tint);
+}
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+.statusCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.statusLabel {
+  font-size: 10px;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  font-weight: var(--weight-semi);
+}
+.statusValue {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.statusBadge {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.onTime {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+.delayed {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.14);
+}
+.statusFoot {
+  margin-top: var(--space-2);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-align: center;
+}

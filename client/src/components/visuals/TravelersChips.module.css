@@ -1,0 +1,41 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+.row.overlay {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.row.card {
+  color: var(--text-secondary);
+}
+
+.stack {
+  display: inline-flex;
+}
+.bubble {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: var(--bg);
+  margin-left: -8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  border: 1.5px solid var(--bg);
+}
+.bubble:first-child { margin-left: 0; }
+
+.row.overlay .bubble {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.label {
+  font-weight: var(--weight-medium);
+}

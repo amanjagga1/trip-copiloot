@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users can only read/write their own preferences
+    match /users/{userId}/preferences/{doc} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Trips: owner-only access
+    match /trips/{tripId} {
+      allow read, write: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+
+      // Nodes, preferences, suppressedSuggestions inherit trip ownership
+      match /{subcollection}/{docId} {
+        allow read, write: if request.auth != null &&
+          get(/databases/$(database)/documents/trips/$(tripId)).data.userId == request.auth.uid;
+      }
+    }
+  }
+}

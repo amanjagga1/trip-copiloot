@@ -1,0 +1,89 @@
+/* Mobile-first shell: sidebar is a drawer (handled inside Sidebar.module.css),
+   top bar with hamburger, content area, sticky bottom nav for phase tabs. */
+.app {
+  display: flex;
+  min-height: 100%;
+  background: var(--surface-tinted);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  min-width: 0;
+}
+
+/* ─── Mobile top bar ─────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: calc(var(--space-3) + var(--safe-top)) var(--space-4) var(--space-3);
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(180%) blur(8px);
+  background: rgba(255, 255, 255, 0.86);
+}
+.menuBtn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  transition: background var(--duration-1) var(--ease-out);
+}
+.menuBtn:hover { background: var(--surface-hover); }
+.topTitle {
+  flex: 1;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+}
+.topSpacer { width: 40px; flex: 0 0 auto; }
+
+/* Desktop top bar — hidden on mobile */
+.desktopTopbar { display: none; }
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--surface-tinted);
+}
+
+/* ─── Desktop layout (≥1024px) ───────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .app {
+    background: var(--surface-tinted);
+  }
+  .topbar { display: none; }
+  .desktopTopbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-8);
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .desktopTitle {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semi);
+    letter-spacing: var(--tracking-tight);
+    color: var(--text);
+  }
+  .main {
+    margin-left: var(--sidebar-w);
+  }
+  .content {
+    background: var(--surface-tinted);
+  }
+}

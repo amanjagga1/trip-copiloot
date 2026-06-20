@@ -1,0 +1,126 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-2) var(--ease-out);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: 20px;
+  flex: 0 0 auto;
+}
+.emptyTitle {
+  font-weight: var(--weight-semi);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.emptyHint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.photoBox {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #94a3b8 0%, #475569 100%);
+  overflow: hidden;
+}
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-4) var(--ease-out);
+}
+.card:hover .photo { transform: scale(1.03); }
+
+.photoFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 56px;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.25));
+}
+.eyebrowBadge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+}
+
+.body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+.name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semi);
+  color: var(--text);
+  letter-spacing: var(--tracking-tight);
+}
+.location {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+/* ── Day-of status (Travel phase) ── */
+.dayStatus {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-strong);
+}
+.statusCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.statusDivider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--hairline);
+}
+.statusLabel {
+  font-size: 10px;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  font-weight: var(--weight-semi);
+}
+.statusValue {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}

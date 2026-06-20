@@ -1,0 +1,95 @@
+/* Prominent bottom nav: 5 fixed phase tabs (Plan / Prep / Travel / On Trip /
+   Departure) with icon-over-label layout. Sticks to the bottom on every
+   breakpoint — Chat moves to a floating action button (see ChatFab). */
+.nav {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: var(--bg);
+  border-top: 1px solid var(--hairline);
+  z-index: 30;
+  padding-bottom: var(--safe-bottom);
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: stretch;
+  padding: 6px 4px 4px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
+  transition: color var(--duration-1) var(--ease-out),
+              transform var(--duration-1) var(--ease-out);
+}
+.tab:hover { color: var(--text); }
+.tab:active { transform: scale(0.96); }
+
+.iconWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: inherit;
+}
+
+.label {
+  line-height: 1.1;
+}
+
+.active {
+  color: var(--text);
+  font-weight: var(--weight-semi);
+}
+.active .iconWrap {
+  color: var(--accent-strong);
+}
+
+/* Active-day indicator on the On Trip tab when not on it. */
+.dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* ─── Desktop (≥1024px): keep at bottom of the content column ────────── */
+@media (min-width: 1024px) {
+  .nav {
+    position: sticky;
+    bottom: 0;
+    top: auto;
+    border-top: 1px solid var(--hairline);
+    border-bottom: none;
+  }
+  .row {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 8px 8px;
+  }
+  .tab {
+    font-size: 13px;
+    padding: 10px 6px 8px;
+  }
+  .iconWrap {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,127 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  max-width: 360px;
+}
+
+.head {
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  background: var(--accent-tint);
+  border-bottom: 1px solid var(--hairline);
+}
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.leaveTime {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.subline {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
+}
+
+.route {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+}
+.endpoint {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.endpointRight {
+  text-align: right;
+}
+.endpointLabel {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+.place {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connector {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-top: 14px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-strong);
+}
+.line {
+  width: 14px;
+  height: 2px;
+  background: var(--border-strong);
+}
+.travelChip {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pin {
+  font-size: 12px;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Degraded state — coords unresolved or Maps unavailable. */
+.degraded {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed var(--border-strong);
+  max-width: 360px;
+}
+.clock {
+  font-size: 22px;
+  flex: 0 0 auto;
+}
+.degradedBody {
+  min-width: 0;
+}
+.degradedTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  color: var(--text);
+}
+.degradedHint {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}

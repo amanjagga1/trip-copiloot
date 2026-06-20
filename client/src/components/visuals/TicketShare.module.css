@@ -1,0 +1,88 @@
+/* "Share ticket" prompt rendered below a flight/hotel card on the prep
+   screen when the booking document hasn't been shared yet. */
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px dashed var(--hairline);
+}
+.promptText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.promptTitle {
+  font-weight: var(--weight-semi);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.promptHint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-strong);
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  cursor: pointer;
+  transition: background var(--duration-2) var(--ease-out);
+}
+.button:hover { background: var(--accent-strong); color: #fff; }
+.button:disabled { opacity: 0.6; cursor: default; }
+.hiddenInput { display: none; }
+
+/* Collapsed confirmation row shown once the ticket is shared. */
+.sharedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.sharedIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+.sharedText { flex: 1 1 auto; min-width: 0; }
+.sharedLabel {
+  font-weight: var(--weight-semi);
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.sharedStatus {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.check {
+  flex: 0 0 auto;
+  font-size: 16px;
+  color: var(--accent-strong);
+}
+.viewLink {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+.viewLink:hover { text-decoration: underline; }

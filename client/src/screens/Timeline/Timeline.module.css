@@ -1,0 +1,188 @@
+.screen {
+  padding: var(--space-5) var(--space-5) var(--space-10);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 var(--space-1) var(--space-4);
+}
+.headerEyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: var(--weight-bold);
+  color: var(--accent-strong);
+}
+.title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.dateStrip {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 var(--space-1) var(--space-5);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.dateStrip::-webkit-scrollbar { display: none; }
+
+.dateChip {
+  flex-shrink: 0;
+  min-width: 64px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-secondary);
+  transition: all var(--duration-2) var(--ease-out);
+}
+.dateChip:hover {
+  background: var(--surface-soft);
+  border-color: var(--border-strong);
+}
+.dateChipActive {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.dateChipActive .dayTag { color: rgba(255,255,255,0.65); }
+.dateChipActive .dayName { color: rgba(255,255,255,0.85); }
+
+.dayName {
+  font-size: 11px;
+  font-weight: var(--weight-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+.dayNum {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: inherit;
+}
+.dayTag {
+  font-size: 9px;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.empty,
+.emptyDay {
+  text-align: center;
+  padding: var(--space-12) var(--space-5);
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+}
+.emptyEmoji {
+  font-size: 40px;
+  margin-bottom: var(--space-2);
+  opacity: 0.55;
+}
+.hint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.subActivityGroup {
+  display: flex;
+  flex-direction: column;
+}
+.subActivitySummary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.subActivitySummary::-webkit-details-marker {
+  display: none;
+}
+.subActivityToggle {
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  color: var(--accent-strong);
+  padding: 2px 12px 0;
+  user-select: none;
+}
+.subActivityGroup[open] .subActivityToggle::after {
+  content: ' ▴';
+}
+.subActivityGroup:not([open]) .subActivityToggle::after {
+  content: ' ▾';
+}
+.subActivityList {
+  list-style: none;
+  padding: 6px 0 0 24px;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 2px solid var(--hairline);
+  margin-left: 18px;
+}
+.subActivityRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--duration-1) var(--ease-out);
+}
+.subActivityRow:hover { background: var(--surface-hover); }
+.subActivityBullet {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+.subActivityTitle {
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subActivityTime {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .screen { padding: var(--space-8) var(--space-8) var(--space-12); }
+  .title { font-size: var(--text-3xl); }
+}

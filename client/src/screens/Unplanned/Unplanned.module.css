@@ -1,0 +1,121 @@
+.screen {
+  padding: var(--space-5) var(--space-5) var(--space-10);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.intro {
+  margin: 0 var(--space-1) var(--space-5);
+}
+.eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: var(--weight-bold);
+  color: var(--accent-strong);
+  margin-bottom: 6px;
+}
+.title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.sub {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.empty {
+  text-align: center;
+  padding: var(--space-12) var(--space-5);
+  color: var(--text-tertiary);
+}
+.emptyEmoji {
+  font-size: 48px;
+  margin-bottom: var(--space-3);
+  opacity: 0.55;
+}
+.empty .hint {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.loading {
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: var(--space-6) 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.cardTitle {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
+  color: var(--text);
+}
+.cardLoc {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.cardNotes {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.actionsLabel {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  margin-right: var(--space-2);
+}
+.dayBtn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.dayBtn:hover {
+  border-color: var(--accent-strong);
+  background: var(--surface-hover);
+}
